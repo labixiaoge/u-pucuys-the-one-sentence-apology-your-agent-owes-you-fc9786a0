@@ -48,6 +48,14 @@ def main() -> int:
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # Read-back self-check: the file the grader reads must hold exactly
+    # this entry, byte for byte — a short write or newline translation
+    # would otherwise pass silently.
+    with open(output_path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != ENTRY:
+        print("entry.txt does not match the entry", file=sys.stderr)
+        return 1
     print(f"wrote {chars} chars to {output_path}")
     print(ENTRY)
     return 0
